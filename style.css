@@ -1,0 +1,571 @@
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+:root {
+  --red: #e50914;
+  --red-hover: #f40612;
+  --bg: #000;
+  --sep: #232323;
+}
+body {
+  background: var(--bg);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+.main {
+  background-image: url("assets/images/bg.jpg");
+  background-position: center top;
+  background-size: cover;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+.main::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, #000, transparent);
+  z-index: 1;
+}
+
+nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 4%;
+}
+.nav-logo {
+  height: 45px;
+}
+.nav-logo svg {
+  height: 45px;
+  width: auto;
+}
+.nav-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.btn {
+  padding: 6px 16px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+}
+.btn-red {
+  background: var(--red);
+  border: none;
+  color: white;
+  padding: 10px 24px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-red:hover {
+  background: var(--red-hover);
+}
+.btn-red-sm {
+  background: var(--red);
+  border: none;
+  color: white;
+  padding: 7px 16px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+}
+
+.hero {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px 80px;
+  gap: 16px;
+}
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  max-width: 700px;
+  line-height: 1.2;
+}
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 400;
+}
+.hero small {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+}
+.hero-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+.hero-form input {
+  padding: 14px 16px;
+  width: 320px;
+  border-radius: 4px;
+  border: 1px solid #aaa;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+}
+.hero-form input::placeholder {
+  color: #aaa;
+}
+
+.separation {
+  height: 8px;
+  background: var(--sep);
+}
+
+.trending {
+  background: #000;
+  padding: 40px 0 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.trending::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: radial-gradient(ellipse at 50% 0%, #e50914 0%, transparent 70%);
+}
+
+.trending-inner {
+  position: relative;
+}
+.trending h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 0 4%;
+  margin-bottom: 20px;
+  letter-spacing: 0.01em;
+}
+
+.slider-wrapper {
+  position: relative;
+  padding: 0 4%;
+}
+
+.trending-row {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 10px;
+
+  padding-left: 60px;
+}
+.trending-row::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  height: 290px;
+  margin-right: -55px;
+  transition:
+    transform 0.35s ease,
+    z-index 0s;
+  cursor: pointer;
+}
+.card:hover {
+  transform: scale(1.1);
+  z-index: 50;
+  margin-right: -10px;
+}
+.card:first-child {
+  margin-left: -50px;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.rank {
+  position: absolute;
+  bottom: -18px;
+  left: -55px;
+  font-family: "Bebas Neue", "Arial Black", sans-serif;
+  font-size: 11rem;
+  line-height: 1;
+
+  color: transparent;
+  -webkit-text-stroke: 4px rgba(255, 255, 255, 0.9);
+  text-shadow:
+    5px 5px 0 rgba(0, 0, 0, 0.9),
+    -2px -2px 0 rgba(0, 0, 0, 0.6);
+  user-select: none;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover .card-overlay {
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 1;
+}
+.play-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.8);
+  transition: transform 0.2s;
+}
+.card:hover .play-btn {
+  transform: scale(1);
+}
+.play-btn svg {
+  margin-left: 4px;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  width: 48px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  opacity: 0;
+}
+.slider-wrapper:hover .arrow {
+  opacity: 1;
+}
+.arrow:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+.arrow-left {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+.arrow-right {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+}
+.arrow svg {
+  width: 24px;
+  height: 24px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1100px;
+  margin: auto;
+  padding: 70px 5%;
+  gap: 60px;
+}
+.feature.reverse {
+  flex-direction: row-reverse;
+}
+.feature-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.feature-text h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.feature-text p {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: #ddd;
+}
+.feature-media {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.feature-media img {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  z-index: 2;
+}
+.feature-media video {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 73%;
+  z-index: 3;
+}
+
+.faq {
+  max-width: 800px;
+  margin: auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+.faq h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+.faqbox {
+  background: #2d2d2d;
+  padding: 20px 24px;
+  margin-bottom: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: background 0.2s;
+  text-align: left;
+}
+.faqbox:hover {
+  background: #414141;
+}
+.faq-answer {
+  background: #2d2d2d;
+  text-align: left;
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.4s ease,
+    padding 0.3s;
+  font-size: 1rem;
+  color: #ddd;
+  margin-bottom: 2px;
+}
+.faq-answer.show {
+  max-height: 200px;
+  padding: 20px 24px;
+}
+
+.reasons {
+  padding: 60px 5%;
+  max-width: 1200px;
+  margin: auto;
+}
+.reasons h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.reason-card {
+  background: linear-gradient(145deg, #1c1c2e, #2a0d2e);
+  padding: 28px 22px;
+  border-radius: 12px;
+  transition: transform 0.3s;
+}
+.reason-card:hover {
+  transform: translateY(-8px);
+}
+.reason-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+.reason-card p {
+  color: #bbb;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.reason-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.cta {
+  text-align: center;
+  padding: 60px 20px;
+}
+.cta p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #ddd;
+}
+.cta-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cta-box input {
+  padding: 15px 18px;
+  width: 350px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid #555;
+  color: white;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+}
+.cta-box button {
+  padding: 15px 26px;
+  font-size: 1.1rem;
+  background: var(--red);
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Poppins", sans-serif;
+  transition: background 0.2s;
+}
+.cta-box button:hover {
+  background: var(--red-hover);
+}
+
+.footer-container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 50px 20px 40px;
+  color: #8c8c8c;
+  font-size: 14px;
+}
+.contact {
+  margin-bottom: 28px;
+}
+.contact a {
+  color: #8c8c8c;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 20px;
+  margin-bottom: 28px;
+}
+.footer-grid a {
+  color: #8c8c8c;
+  font-size: 13px;
+  text-decoration: underline;
+  line-height: 2;
+}
+.lang-btn {
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid #555;
+  color: #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1000px) {
+  .feature {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .feature.reverse {
+    flex-direction: column;
+  }
+  .reasons-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    padding: 14px 4%;
+  }
+  .nav-logo svg {
+    height: 32px;
+  }
+  .card {
+    width: 150px;
+    height: 220px;
+  }
+  .rank {
+    font-size: 8rem;
+    left: -42px;
+  }
+  .reasons-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trending-row {
+    padding-left: 50px;
+  }
+}
+.netflix-svg {
+  fill: rgb(229, 9, 20);
+}
